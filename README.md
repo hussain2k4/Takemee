@@ -30,6 +30,16 @@ python app.py
 
 Open http://127.0.0.1:5000 in your browser.
 
+## Screenshots
+### Login / Registration
+![Login](screenshots/login.png)
+
+### Application Form
+![Form](screenshots/form.png)
+
+### Admin Panel
+![Admin](screenshots/admin.png)
+
 ## Author
 **Md. Emam Hussain**
 GitHub: [@hussain2k4](https://github.com/hussain2k4)
