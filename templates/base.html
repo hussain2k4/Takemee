@@ -34,7 +34,6 @@
             <div class="flash-messages">
             {% for category, message in messages %}
               
-              <!-- শুধুমাত্র এই কন্ডিশনটি যোগ করা হয়েছে -->
               {% if message != 'Invalid email or password' %}
                 <div class="flash glass-card {{ category }}">{{ message }}</div>
               {% endif %}

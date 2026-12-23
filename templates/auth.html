@@ -47,7 +47,6 @@
         <!-- Sign Up Form -->
         <div class="form-box sign-up">
             <h2>Sign Up</h2>
-<!-- onsubmit ইভেন্ট যুক্ত করা হয়েছে -->
 	<form action="{{ url_for('register') }}" method="POST" id="registerForm" onsubmit="return validateRegEmail(event)">
    	 <div class="input-group">
         <label>Full Name</label>
@@ -55,7 +54,6 @@
    	 </div>
     	<div class="input-group">
         <label>Email</label>
-        <!-- id এবং error মেসেজ ট্যাগ যুক্ত করা হয়েছে -->
         <input type="email" id="reg_email_input" name="email" class="glass-input" required>
         <small id="reg_email_error" style="color: #ff4d4d; font-weight: bold; display: none; margin-top: 5px;"></small>
     </div>
