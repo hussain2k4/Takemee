@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="dashboard-container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2 class="glass-card-title" style="margin: 0;">Application Details</h2>
+        <a href="{{ url_for('admin_dashboard') }}" style="color: #333; text-decoration: none; background: rgba(255,255,255,0.1); padding: 8px 15px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.2);">
+            <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Personal Information Card -->
+    <div class="glass-card" style="margin-bottom: 20px; padding: 25px;">
+        <h3 style="color: #ef02ef; margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">
+            <i class="fa-solid fa-user"></i> Personal Information
+        </h3>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; color: #333; line-height: 1.6;">
+            <div><strong>Name:</strong> {{ app_data.name }}</div>
+            <div><strong>Email:</strong> {{ app_data.email }}</div>
+            <div><strong>Phone:</strong> {{ app_data.tel }}</div>
+            <div><strong>Date of Birth:</strong> {{ app_data.dob }}</div>
+            <div><strong>NID:</strong> {{ app_data.nid }}</div>
+            <div><strong>Nationality:</strong> {{ app_data.nationality }}</div>
+            <div style="grid-column: 1 / -1;"><strong>Address:</strong> {{ app_data.address }}</div>
+        </div>
+
+        {% if app_data.nid_file_path %}
+        <div style="margin-top: 15px;">
+            <a href="{{ url_for('static', filename='uploads/' + app_data.nid_file_path) }}" target="_blank" style="color: #3498db; text-decoration: underline;">
+                <i class="fa-solid fa-id-card"></i> View Uploaded NID Document
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Professional Profile Card -->
+    <div class="glass-card" style="margin-bottom: 20px; padding: 25px;">
+        <h3 style="color: #ef02ef; margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">
+            <i class="fa-solid fa-briefcase"></i> Professional Profile
+        </h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; color: #333; line-height: 1.6;">
+            <div><strong>Primary Skill:</strong> {{ app_data.primary_skill }}</div>
+            <div><strong>Experience:</strong> {{ app_data.experience }} Years</div>
+            <div><strong>Preferred OS:</strong> {{ app_data.pref_os }}</div>
+            <div><strong>Job Type:</strong> {{ app_data.job_type }}</div>
+            <div><strong>Willing to Relocate:</strong> {{ 'Yes' if app_data.relocate else 'No' }}</div>
+        </div>
+    </div>
+
+    <!-- Salary & Role Card -->
+    <div class="glass-card" style="margin-bottom: 20px; padding: 25px;">
+        <h3 style="color: #ef02ef; margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">
+            <i class="fa-solid fa-money-bill-wave"></i> Role & Salary Expectations
+        </h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; color: #333; line-height: 1.6;">
+            <div><strong>Desired Role:</strong> {{ app_data.desired_role }}</div>
+            <div><strong>Expected Salary:</strong> {{ app_data.expected_salary }} {{ app_data.salary_currency }}</div>
+            <div><strong>Payment Method:</strong> {{ app_data.payment_method }}</div>
+            <div><strong>Possible Start Date:</strong> {{ app_data.start_date }}</div>
+        </div>
+    </div>
+
+    <!-- Cover Letter Card -->
+    <div class="glass-card" style="margin-bottom: 20px; padding: 25px;">
+        <h3 style="color: #ef02ef; margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">
+            <i class="fa-solid fa-envelope-open-text"></i> Cover Letter
+        </h3>
+        <div style="color: #333; line-height: 1.8; white-space: pre-wrap; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px;">{{ app_data.cover_letter }}</div>
+    </div>
+</div>
+{% endblock %}

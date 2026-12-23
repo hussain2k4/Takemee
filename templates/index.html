@@ -1,0 +1,206 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="multi-step-container">
+    <!-- Progress Bar -->
+    <div class="progress-bar-container">
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="step-indicator" data-step="1">
+            <div class="circle">1</div>
+            <div class="legend">Personal Details</div>
+        </div>
+        <div class="step-indicator" data-step="2">
+            <div class="circle">2</div>
+            <div class="legend">Professional Profile</div>
+        </div>
+        <div class="step-indicator" data-step="3">
+            <div class="circle">3</div>
+            <div class="legend">Salary & Role Alignment</div>
+        </div>
+        <div class="step-indicator" data-step="4">
+            <div class="circle">4</div>
+            <div class="legend">Final Submission</div>
+        </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <button type="button" class="glass-nav-btn prev-btn" id="prevBtn" onclick="nextPrev(-1)">&lt;</button>
+    <button type="button" class="glass-nav-btn next-btn" id="nextBtn" onclick="nextPrev(1)">&gt;</button>
+
+    <form id="applicationForm" action="{{ url_for('submit') }}" method="POST" enctype="multipart/form-data" class="glass-card main-form">
+        <!-- Main animated title container -->
+        <h2 id="form-main-title" class="form-main-title"></h2>
+
+        <!-- Step 1 -->
+        <div class="form-step active" id="step-1">
+            <div class="input-row">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name" class="glass-input" required>
+                </div>
+		<div class="input-group">
+ 		   <label>Email</label>
+		    <input type="email" id="email_input" name="email" class="glass-input" required>
+    
+ 	   <!-- Custom Error Message (Initially Hidden) -->
+   		 <small id="email_error" style="color: #ff4d4d; font-weight: bold; display: none; margin-top: 5px;"></small>
+		</div>
+            </div>
+
+            <div class="input-row">
+                <div class="input-group">
+                    <label>Phone Number</label>
+                    <div style="display: flex; gap: 10px;">
+                        <!-- Country Code Dropdown -->
+                        <select name="country_code" id="country_code" class="glass-input" style="width: auto; cursor: pointer;" onchange="updatePhoneValidation()">
+                            <option value="+880" style="color: black;">+880 (BD)</option>
+                            <option value="+91" style="color: black;">+91 (IN)</option>
+                            <option value="+1" style="color: black;">+1 (US)</option>
+                        </select>
+                        <!-- Phone Number Input -->
+                        <input type="tel" name="tel" id="phone_input" class="glass-input" style="flex: 1;"
+                               placeholder="17XXXXXXXX"
+                               pattern="[0-9]{10}"
+                               title="Bangladesh phone number must be exactly 11 digits"
+                               maxlength="10"
+                               minlength="10"
+                               onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                               required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Date of Birth</label>
+                    <input type="date" name="dob" class="glass-input" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Address</label>
+                <textarea name="address" rows="2" class="glass-input" required></textarea>
+            </div>
+
+            <div class="input-row">
+                <div class="input-group">
+                    <label>Nationality</label>
+                    <input type="text" name="nationality" class="glass-input" required>
+                </div>
+                <div class="input-group">
+                    <label>NID/Passport Number</label>
+                    <input type="text" name="nid" class="glass-input" required>
+                </div>
+            </div>
+
+            <div class="input-row">
+                <div class="input-group">
+                    <label>NID/Passport Photo</label>
+                    <input type="file" name="nid_file" class="glass-input" accept="image/*" required>
+                </div>
+                <div class="input-group">
+                    <label>Profile Picture</label>
+                    <input type="file" name="profile_pic" class="glass-input" accept="image/*" required>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="form-step" id="step-2">
+            <div class="input-group">
+                <label>Years of Experience</label>
+                <input type="number" name="experience" class="glass-input" min="0" required>
+            </div>
+            <div class="input-group">
+                <label>Preferred Operating System</label>
+                <input list="os-list" name="pref_os" required class="glass-input">
+                <datalist id="os-list">
+                    <option value="Fedora Gnome">
+                    <option value="Fedora KDE">
+                    <option value="Ubuntu">
+                    <option value="Kali Linux">
+                </datalist>
+            </div>
+            <div class="input-group">
+                <label>Primary Skill</label>
+                <select name="primary_skill" id="primary_skill" class="glass-input" required onchange="toggleOtherSkill()">
+                    <option value="Python">Python</option>
+                    <option value="Django&Backend">Django & Backend</option>
+                    <option value="Flask&Backend">Flask & Backend</option>
+                    <option value="others" style="color: black;">Others</option>
+                </select>
+                <!-- Others সিলেক্ট করলে এই বক্সটি শো করবে -->
+                <input type="text" name="other_skill" id="other_skill_input" class="glass-input" style="display: none; margin-top: 10px;" placeholder="Type your skill here...">
+            </div>
+            <div class="input-group">
+                <label>Job Type</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="job_type" value="Full-time" required> Full-time</label>
+                    <label><input type="radio" name="job_type" value="Remote"> Remote</label>
+                </div>
+            </div>
+            <div class="input-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="relocate" value="1">
+                    I am open to relocating
+                </label>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="form-step" id="step-3">
+            <div class="input-row">
+                <div class="input-group">
+                    <label>Desired Role Level</label>
+                    <select name="desired_role" required class="glass-input">
+                        <option value="">Select Level</option>
+                        <option value="Junior">Junior</option>
+                        <option value="Mid">Mid</option>
+                        <option value="Senior">Senior</option>
+                        <option value="Lead">Lead</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Salary Currency</label>
+                    <select name="salary_currency" required class="glass-input">
+                        <option value="USD">USD</option>
+                        <option value="EUR">EUR</option>
+                        <option value="GBP">GBP</option>
+                        <option value="BDT">BDT</option>
+                    </select>
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Expected Salary: <span id="salary-val">5000</span></label>
+                <input type="range" name="expected_salary" min="500" max="100000" value="5000" oninput="document.getElementById('salary-val').innerText = this.value" class="glass-slider">
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label>Preferred Payment Method</label>
+                    <select name="payment_method" required class="glass-input">
+                        <option value="">Select Method</option>
+                        <option value="Bank">Bank</option>
+                        <option value="PayPal">PayPal</option>
+                        <option value="Crypto">Crypto</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Expected Start Date</label>
+                    <input type="date" name="start_date" class="glass-input" required>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="form-step" id="step-4">
+            <div class="input-group">
+                <label>Cover Letter / Short Bio</label>
+                <textarea name="cover_letter" rows="6" class="glass-input" required></textarea>
+            </div>
+            <div class="action-buttons">
+                <button type="submit" class="glass-btn submit-btn">Submit Application</button>
+                <button type="button" class="glass-btn clear-btn" onclick="document.getElementById('applicationForm').reset()">Clear Form</button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}

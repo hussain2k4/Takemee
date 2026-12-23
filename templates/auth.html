@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-container glass-card">
+    <div class="form-wrapper">
+        <!-- Sign In Form -->
+        <div class="form-box sign-in active">
+            <h2>Sign In</h2>
+            <form action="{{ url_for('login') }}" method="POST">
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" name="email" class="glass-input"
+                           pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+                           title="Please enter a valid email address"
+                           required>
+                </div>
+<div class="input-group">
+    <label>Password</label>
+    <div style="position: relative;">
+        <input type="password" id="login_password" name="password" class="glass-input" style="padding-right: 40px; width: 100%;" required>
+        <!-- Show/Hide Icon -->
+        <i class="fa-solid fa-eye" id="toggleLoginIcon"
+        style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #333;"
+        onclick="togglePassword('login_password', 'toggleLoginIcon')"></i>
+    </div>
+    
+    <!-- JS Error Message (For short password) -->
+    <small id="login_pass_error" style="color: #ff4d4d; font-weight: bold; display: none; margin-top: 5px;"></small>
+    
+    <!-- Backend Error Message (For Wrong Email or Password) -->
+    {% with messages = get_flashed_messages(category_filter=["error"]) %}
+        {% if messages %}
+            {% for message in messages %}
+                {% if message == "Invalid email or password" %}
+                    <small style="color: #ff4d4d; font-weight: bold; display: block; margin-top: 8px;">
+                        <i class="fa-solid fa-circle-exclamation"></i> {{ message }}
+                    </small>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+</div>
+<button type="submit" class="glass-btn">Login</button>
+            </form>
+            <p>Don't have an account? <a href="#" class="toggle-link" data-target="sign-up">Sign Up</a></p>
+        </div>
+
+        <!-- Sign Up Form -->
+        <div class="form-box sign-up">
+            <h2>Sign Up</h2>
+<!-- onsubmit ইভেন্ট যুক্ত করা হয়েছে -->
+	<form action="{{ url_for('register') }}" method="POST" id="registerForm" onsubmit="return validateRegEmail(event)">
+   	 <div class="input-group">
+        <label>Full Name</label>
+        <input type="text" name="name" class="glass-input" required>
+   	 </div>
+    	<div class="input-group">
+        <label>Email</label>
+        <!-- id এবং error মেসেজ ট্যাগ যুক্ত করা হয়েছে -->
+        <input type="email" id="reg_email_input" name="email" class="glass-input" required>
+        <small id="reg_email_error" style="color: #ff4d4d; font-weight: bold; display: none; margin-top: 5px;"></small>
+    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <div style="position: relative;">
+                            <input type="password" id="reg_password" name="password" class="glass-input" style="padding-right: 40px; width: 100%;"
+                                pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[@$!%*?&]).{8,}"
+                                title="Password must contain at least 8 characters, including 1 uppercase, 1 lowercase, 1 number, and 1 special character"
+                                oninput="checkPasswordStrength()" required>
+                            <!-- Show/Hide Icon -->
+                            <i class="fa-solid fa-eye" id="toggleRegIcon"
+                            style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #333;"
+                            onclick="togglePassword('reg_password', 'toggleRegIcon')"></i>
+                        </div>
+
+                        <!-- Password Strength Meter -->
+                        <div style="height: 5px; background: rgba(255, 255, 255, 0.2); border-radius: 5px; margin-top: 8px; overflow: hidden;">
+                            <div id="strength-bar" style="height: 100%; width: 0%; transition: all 0.3s ease;"></div>
+                        </div>
+                        <small id="strength-text" style="font-size: 12px; margin-top: 4px; display: block; font-weight: bold;"></small>
+                    </div>
+                <button type="submit" class="glass-btn">Register</button>
+            </form>
+            <p>Already have an account? <a href="#" class="toggle-link" data-target="sign-in">Sign In</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

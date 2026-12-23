@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="dashboard-container">
+    <h2 class="dashboard-title glass-card-title">My Applications</h2>
+    <div class="table-responsive glass-card">
+        <table class="glass-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Role</th>
+                    <th>Experience</th>
+                    <th>Expected Salary</th>
+                    <th>Start Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in applications %}
+                <tr>
+                    <td>{{ app.id }}</td>
+                    <td>{{ app.name }}</td>
+                    <td>{{ app.desired_role }}</td>
+                    <td>{{ app.experience }} yrs</td>
+                    <td>{{ app.expected_salary }} {{ app.salary_currency }}</td>
+                    <td>{{ app.start_date }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" style="text-align: center;">No applications submitted yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

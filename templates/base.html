@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TakeMee.com</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="global-bg"></div>
+    <nav class="glass-nav">
+        <div class="logo">
+		Take<span style="color: #ef02ef;">Mee</span>
+	</div>
+<div class="nav-links">
+    {% if session.get('user_id') %}
+{% if session.get('role') in ['admin', 'super_admin'] %}
+    <a href="{{ url_for('admin_dashboard') }}" class="glass-nav-link" style="font-weight: bold; color: #ef02ef;">
+        <i class="fa-solid fa-shield-halved"></i> Admin Panel
+    </a>
+{% endif %}
+        <a href="{{ url_for('index') }}">Form</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    {% else %}
+        <a href="{{ url_for('auth') }}"></a>
+    {% endif %}
+</div>
+    </nav>
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-messages">
+            {% for category, message in messages %}
+              
+              <!-- শুধুমাত্র এই কন্ডিশনটি যোগ করা হয়েছে -->
+              {% if message != 'Invalid email or password' %}
+                <div class="flash glass-card {{ category }}">{{ message }}</div>
+              {% endif %}
+              
+            {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
